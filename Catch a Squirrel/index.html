@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2f5d50">
+  <title>Catch a Squirrel</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <div class="forest-bg" aria-hidden="true">
+    <div class="tree-line tree-line-left"></div>
+    <div class="tree-line tree-line-right"></div>
+  </div>
+
+  <main class="app-shell">
+    <section id="menu-screen" class="screen menu-screen active" aria-labelledby="game-title">
+      <div class="title-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+      <h1 id="game-title"><span data-i18n="titleCatch">Catch a</span> <strong data-i18n="titleSquirrel">Squirrel</strong></h1>
+      <p class="menu-subtitle" data-i18n="menuSubtitle">Fact or Fake in the forest</p>
+      <div class="menu-actions">
+        <button id="play-button" class="button button-primary" type="button" data-i18n="play">Play</button>
+        <button id="how-button" class="button button-secondary" type="button" data-i18n="howToPlay">How to Play</button>
+        <button id="settings-button" class="button button-secondary" type="button" data-i18n="settings">Settings</button>
+        <button id="language-button" class="button button-language" type="button" aria-label="Change language">EN / RU</button>
+      </div>
+    </section>
+
+    <section id="game-screen" class="screen game-screen" aria-label="Game board">
+      <header class="game-header">
+        <div class="brand-mini" data-i18n="gameTitle">Catch a Squirrel</div>
+        <div class="header-actions">
+          <button id="view-mode-button" class="button button-small view-mode-button" type="button" aria-label="Switch view mode" data-i18n="mobileMode">Mobile</button>
+          <button id="game-language-button" class="button button-small button-language" type="button" aria-label="Change language">EN / RU</button>
+          <button id="restart-button" class="icon-button" type="button" title="Restart" aria-label="Restart" data-i18n-title="restart">↻</button>
+          <button id="menu-button" class="button button-small button-secondary" type="button" data-i18n="mainMenu">Main Menu</button>
+        </div>
+      </header>
+
+      <div class="game-layout">
+        <aside class="game-sidebar left-sidebar">
+          <div class="turn-card">
+            <span class="side-label" data-i18n="currentPlayer">Current player</span>
+            <div id="turn-player" class="turn-player squirrel-turn">
+              <div id="turn-avatar" class="mini-avatar"></div>
+              <strong id="turn-name">Squirrel</strong>
+            </div>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-box">
+              <span data-i18n="mushrooms">Mushrooms</span>
+              <strong id="mushroom-count">0/5</strong>
+            </div>
+            <div class="stat-box">
+              <span data-i18n="stepsLeft">Steps left</span>
+              <strong id="steps-left">—</strong>
+            </div>
+            <div class="stat-box wide">
+              <span data-i18n="round">Round</span>
+              <strong id="round-count">1</strong>
+            </div>
+          </div>
+        </aside>
+
+        <div class="board-column">
+          <div id="board" class="board" role="grid" aria-label="10 by 10 game board"></div>
+          <div id="board-status" class="board-status" aria-live="polite" data-i18n="answerToMove">Answer the question to move.</div>
+        </div>
+
+        <aside class="game-sidebar right-sidebar">
+          <section class="quiz-card">
+            <div class="quiz-topline">
+              <span data-i18n="factOrFake">Fact or Fake</span>
+              <span id="question-progress">1 / 30</span>
+            </div>
+            <div id="quiz-content">
+              <p id="scientist-name" class="scientist-name"></p>
+              <p id="statement-text" class="statement-text"></p>
+              <div id="answer-buttons" class="answer-buttons">
+                <button id="fact-button" class="answer-button fact" type="button" data-i18n="fact">Fact</button>
+                <button id="fake-button" class="answer-button fake" type="button" data-i18n="fake">Fake</button>
+              </div>
+              <div id="answer-result" class="answer-result" aria-live="polite"></div>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <section id="victory-screen" class="screen victory-screen" aria-labelledby="victory-title">
+      <div class="victory-panel">
+        <p class="victory-kicker" data-i18n="battleComplete">Battle complete</p>
+        <h2 id="victory-title">Squirrel wins!</h2>
+        <div id="winner-avatar" class="winner-avatar"></div>
+        <div class="victory-stats">
+          <div><span data-i18n="rounds">Rounds</span><strong id="final-rounds">0</strong></div>
+          <div><span data-i18n="squirrel">Squirrel</span><strong id="squirrel-stats">0 correct · 0 wrong</strong></div>
+          <div><span data-i18n="fox">Fox</span><strong id="fox-stats">0 correct · 0 wrong</strong></div>
+        </div>
+        <div class="menu-actions victory-actions">
+          <button id="play-again-button" class="button button-primary" type="button" data-i18n="playAgain">Play Again</button>
+          <button id="victory-menu-button" class="button button-secondary" type="button" data-i18n="mainMenu">Main Menu</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="how-dialog" class="dialog">
+    <button class="dialog-close" type="button" data-close-dialog aria-label="Close">×</button>
+    <h2 data-i18n="howToPlay">How to Play</h2>
+    <ol>
+      <li data-i18n="rule1">The Squirrel collects mushrooms. The Fox tries to catch the Squirrel.</li>
+      <li data-i18n="rule2">Answer each Fact or Fake question before moving.</li>
+      <li data-i18n="rule3">A correct answer gives 2 steps. A wrong answer gives 1 step.</li>
+      <li data-i18n="rule4">Move up, down, left or right. Choose each step separately.</li>
+      <li data-i18n="rule5">Collect all 5 mushrooms, or catch the Squirrel to win.</li>
+    </ol>
+    <div class="credits-block">
+      <strong data-i18n="authorLabel">Programmer</strong>
+      <p data-i18n="authorName">Maskin Danil</p>
+      <strong data-i18n="helpersLabel">Helpers</strong>
+      <p data-i18n="helpersName">FM-11-25 group</p>
+      <strong data-i18n="purposeLabel">Purpose</strong>
+      <p data-i18n="purposeText">This game is an educational aid for improving English language skills for students of Chuvash State University named after I. N. Ulyanov.</p>
+    </div>
+  </dialog>
+
+  <dialog id="settings-dialog" class="dialog settings-dialog">
+    <button class="dialog-close" type="button" data-close-dialog aria-label="Close">×</button>
+    <h2 data-i18n="settings">Settings</h2>
+    <label class="setting-row">
+      <span data-i18n="boardSize">Board size</span>
+      <select id="board-size-setting">
+        <option value="8">8 × 8</option>
+        <option value="10" selected>10 × 10</option>
+        <option value="12">12 × 12</option>
+      </select>
+    </label>
+    <label class="setting-row">
+      <span data-i18n="mushrooms">Mushrooms</span>
+      <select id="mushroom-setting">
+        <option value="3">3</option>
+        <option value="5" selected>5</option>
+        <option value="7">7</option>
+      </select>
+    </label>
+    <label class="setting-row">
+      <span data-i18n="animationSpeed">Animation speed</span>
+      <select id="speed-setting">
+        <option value="fast" data-i18n="fast">Fast</option>
+        <option value="normal" selected data-i18n="normal">Normal</option>
+      </select>
+    </label>
+    <button id="save-settings-button" class="button button-primary dialog-save" type="button" data-i18n="saveSettings">Save Settings</button>
+  </dialog>
+
+  <script src="js/questions.js"></script>
+  <script src="js/board.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

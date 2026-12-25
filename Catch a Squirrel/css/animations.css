@@ -1,0 +1,29 @@
+@keyframes character-hop {
+  0% { transform: translateY(0) scale(1); }
+  45% { transform: translateY(-8px) scale(1.08); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes mushroom-burst {
+  0% { transform:scale(1) rotate(0); opacity:1; }
+  55% { transform:scale(1.35) rotate(-8deg); opacity:1; }
+  100% { transform:scale(.1) rotate(18deg); opacity:0; }
+}
+
+@keyframes correct-pulse {
+  0%,100% { box-shadow:0 7px 18px rgba(36,72,63,.10); }
+  50% { box-shadow:0 0 0 5px rgba(120,166,106,.40), 0 7px 18px rgba(36,72,63,.10); }
+}
+
+@keyframes wrong-shake {
+  0%,100% { transform:translateX(0); }
+  25% { transform:translateX(-5px); }
+  75% { transform:translateX(5px); }
+}
+
+.answer-result.correct { animation:correct-pulse .65s ease; }
+.answer-result.wrong { animation:wrong-shake .35s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+}
